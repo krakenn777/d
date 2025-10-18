@@ -1,0 +1,63 @@
+import random
+import time
+import os
+
+
+def slow_print(text, delay=0.04):
+    for c in text:
+        print(c, end='', flush=True)
+        time.sleep(delay)
+    print()
+
+def spin_animation():
+    symbols = ['|', '/', '-', '\\']
+    for _ in range(8):
+        for s in symbols:
+            print(f"\rВращаем барабан {s}", end='', flush=True)
+            time.sleep(0.08)
+    print("\rБарабан остановился.     ")
+
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def game():
+    clear()
+    slow_print("=== Russian Roulette ===", 0.03)
+    time.sleep(0.5)
+    slow_print("Шесть зарядов и одна пуля.", 0.05)
+    slow_print("Готов?", 0.05)
+    input("Нажми enter, чтобы начать")
+
+    chambers = [0, 0, 0, 0, 0, 1]
+    random.shuffle(chambers)
+    
+    round_num = 1
+
+    while True:
+        clear()
+        slow_print(f"\nРаунд {round_num}", 0.04)
+        spin_animation()
+        time.sleep(0.4)
+        input("Нажми Enter, чтобы выстрелить")
+
+        shot = random.choice(chambers)
+
+        if shot == 1:
+            slow_print("\n💥 выстрел")
+            break
+        else:
+            slow_print("\nЩелчок. Пусто")
+            chambers.remove(shot)
+            if not chambers:
+                slow_print("\nВсе пустые, повезло")
+                break
+            choice = input("\nПродолжить? (Enter — да, q — выход): ").strip().lower()
+            if choice == 'q':
+                slow_print("\nТы пока.")
+                break
+            round_num += 1
+
+    slow_print("\nКонец ")
+
+if __name__ == "__main__":
+    game()
